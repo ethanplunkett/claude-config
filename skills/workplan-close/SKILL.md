@@ -1,6 +1,6 @@
 ---
 name: workplan-close
-description: Close out dev/workplan.md once its work is finished — capture the outcome as a dev/worklog.md entry (same placement rules as worklog-entry) and reset workplan.md back to its placeholder, then run the worklog-rotate check. Use when a plan tracked in dev/workplan.md has been fully implemented and it's time to log the outcome and clear the plan.
+description: Close out dev/workplan.md once its work is finished — capture the outcome as a dev/worklog.md entry (same placement rules as worklog-entry) and reset workplan.md back to its placeholder. Use when a plan tracked in dev/workplan.md has been fully implemented and it's time to log the outcome and clear the plan.
 user-invocable: true
 allowed-tools:
   - Read
@@ -17,11 +17,7 @@ allowed-tools:
 Handles the "capture the outcome in worklog.md, then clear the plan
 back to its placeholder" step of the `dev/` convention in one pass,
 so a finished plan never lingers in `workplan.md` after its worklog
-entry is written. Finishes by running the same rotation check
-`worklog-entry` does — but where that skill only *flags* rotation,
-this one triggers `worklog-rotate` directly, since closing out a plan
-is exactly the "opportunistic, not mid-work" moment the CLAUDE.md
-rotation rule calls for.
+entry is written.
 
 Arguments passed: `$ARGUMENTS` — optionally a short scope title for
 the worklog entry, if it's not obvious from `workplan.md`'s own goal
@@ -76,19 +72,14 @@ the currently active plan, one plan at a time, overwritten when new
 work begins, and that `worklog.md` is the durable record — don't
 accumulate stale plans here.
 
-## 5. Run the rotation check
+## 5. If this project still has a worklog-archive.md
 
-Check the same triggers `worklog-entry` does: total line count of
-`dev/worklog.md` (`wc -l`, over ~500 is due) and the date of its
-oldest `## ` heading (over ~30 days old is due). If either trips,
-invoke the `worklog-rotate` skill now (via the Skill tool) instead of
-just flagging it — `worklog-rotate` handles its own confirmation with
-the user before moving anything, so chaining into it here is safe.
-If neither trips, skip rotation and say so.
+That's a leftover from the retired rotation convention — invoke the
+`worklog-rotate` skill to migrate it (merges it back into
+`worklog.md` and removes it). Don't do the migration inline here.
 
 ## 6. Confirm
 
 Report where the entry landed (new block vs. appended to today's),
-that `workplan.md` was reset to placeholder, and the outcome of the
-rotation check (skipped, or delegated to `worklog-rotate` — summarize
-what that produced if it ran).
+that `workplan.md` was reset to placeholder, and whether a
+`worklog-archive.md` migration was needed.

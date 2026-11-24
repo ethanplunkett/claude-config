@@ -90,6 +90,11 @@ log of what was done).
   the project's release changelog and version-bump conventions, it
   doesn't replace them. If the project has `NEWS.md`, `CHANGELOG.md`,
   or similar, continue to follow its rules for user-facing entries.
+- **No rotation** — it's a single running log, never split into an
+  archive; read it with an offset/limit for recent history instead of
+  reading it in full. If a project still has a `dev/worklog-archive.md`
+  from the old split-file convention, use the `worklog-rotate` skill
+  to migrate it back into a single file.
 
 ### Setting up `dev/` on a new project
 
@@ -114,16 +119,3 @@ that project; if I say yes:
 4. Create `dev/worklog.md` with a one-paragraph header describing
    what it is and the newest-on-top format.
 
-### Active vs. archive
-
-`dev/worklog.md` is the *active* log; older entries live in
-`dev/worklog-archive.md`. Same newest-on-top format in both. Read
-`worklog.md` first when recalling history, and only consult the
-archive if the user asks about something not in the active log.
-
-When `worklog.md` exceeds ~500 lines or its oldest entry is more than
-~30 days old, move whole `## YYYY-MM-DD — branch <name>` blocks
-(don't split a date) from the bottom of `worklog.md` to the top of
-`worklog-archive.md`. Do this opportunistically — not in the middle
-of unrelated work — and confirm with me before the first split of
-any session. 

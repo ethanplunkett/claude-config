@@ -1,6 +1,6 @@
 ---
 name: worklog-entry
-description: Append an entry to dev/worklog.md following the dev/ convention (date+branch heading, newest-on-top, per-scope sub-heading), and flag when dev/worklog-archive.md rotation is due. Use after finishing a chunk of work in a project that has dev/worklog.md, before declaring the work done.
+description: Append an entry to dev/worklog.md following the dev/ convention (date+branch heading, newest-on-top, per-scope sub-heading). Use after finishing a chunk of work in a project that has dev/worklog.md, before declaring the work done.
 user-invocable: true
 allowed-tools:
   - Read
@@ -13,11 +13,10 @@ allowed-tools:
 # /worklog-entry — append to dev/worklog.md
 
 Handles the mechanics of the `dev/` worklog convention (heading
-matching, newest-on-top placement, rotation threshold) so they don't
-need to be re-derived from CLAUDE.md prose each time. This skill
-places and formats an entry — the scope title and body content
-should already be known from the current conversation, or passed in
-`$ARGUMENTS`.
+matching, newest-on-top placement) so they don't need to be
+re-derived from CLAUDE.md prose each time. This skill places and
+formats an entry — the scope title and body content should already be
+known from the current conversation, or passed in `$ARGUMENTS`.
 
 Arguments passed: `$ARGUMENTS` — optionally a short scope title and
 body for the entry. If not given, draft it from what was actually
@@ -66,24 +65,13 @@ Keep the body in complete sentences, with enough context that a
 reader could reconstruct what happened without diffing — this is
 more detailed than a user-facing changelog, not less.
 
-## 4. Check rotation triggers — don't act on them yet
+## 4. If this project still has a worklog-archive.md
 
-After writing, check:
-
-- Total line count of `dev/worklog.md` (`wc -l`) — flag if over
-  ~500.
-- The date in the *oldest* `## ` heading (last one in the file) —
-  flag if it's more than ~30 days before today.
-
-If either trips, tell the user rotation is due and ask before doing
-anything — per the "confirm before the first split of any session"
-rule, this skill never moves blocks to `dev/worklog-archive.md` on
-its own initiative. If asked to proceed, move whole `## ` date blocks
-(never split one) from the bottom of `worklog.md` to the top of
-`worklog-archive.md`, preserving the newest-on-top order in both
-files.
+That's a leftover from the retired rotation convention — invoke the
+`worklog-rotate` skill to migrate it (merges it back into
+`worklog.md` and removes it). Don't do the migration inline here.
 
 ## 5. Confirm
 
 Report which heading the entry landed under (new block vs. appended
-to today's existing one) and whether rotation was flagged.
+to today's existing one).
