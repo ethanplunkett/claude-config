@@ -1,9 +1,11 @@
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://keymaker.genai.umass.edu"
+    "ANTHROPIC_BASE_URL": "https://keymaker.genai.umass.edu",
+    "ENABLE_PROMPT_CACHING_1H": "1"
   },
   "model": "claude-sonnet-5",
   "autoUpdatesChannel": "latest",
+  "showThinkingSummaries": true,
   "theme": "dark",
   "attribution": {
     "commit": "",
