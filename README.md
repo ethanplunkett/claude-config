@@ -43,9 +43,31 @@ places they're most likely to want to make changes:
 
 ## Use
 
-Clone to `~/.claude` (or symlink these files in) so Claude Code picks
-them up automatically. Then, once per clone, enable the pre-commit
-hook:
+If `~/.claude` doesn't exist yet (or is empty), clone straight into
+it:
+
+```sh
+git clone <repo-url> ~/.claude
+```
+
+If `~/.claude` already exists — e.g. Claude Code has already been run
+there once and written machine-local state (auth credentials, caches,
+`projects/`, etc.) — don't delete it and clone over it; that throws
+away state this repo doesn't track. Instead, adopt the repo in place.
+This fetches the real history and only touches the paths this repo
+tracks, leaving everything else in `~/.claude` untouched:
+
+```sh
+cd ~/.claude
+git init -b main
+git remote add origin <repo-url>
+git fetch origin
+git checkout -f origin/main -- CLAUDE.md settings.json skills .githooks README.md .gitignore .gitattributes
+git reset origin/main
+git branch --set-upstream-to=origin/main main
+```
+
+Either way, once per clone, enable the pre-commit hook:
 
 ```sh
 git config core.hooksPath .githooks
